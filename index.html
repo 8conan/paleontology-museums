@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>世界古生物博物馆复古选择指南</title>
+  <style>
+    :root {
+      --paper: #efe3c6;
+      --paper-deep: #dcc89d;
+      --ink: #30281e;
+      --muted: #725f45;
+      --brown: #6b3f24;
+      --rust: #9a4b28;
+      --green: #42533b;
+      --line: rgba(77, 54, 30, .28);
+      --panel: rgba(255, 248, 225, .72);
+      --shadow: 0 22px 58px rgba(53, 35, 18, .22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(131, 72, 28, .14), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(49, 74, 55, .13), transparent 26%),
+        linear-gradient(90deg, rgba(78, 54, 23, .08) 1px, transparent 1px),
+        linear-gradient(var(--paper), var(--paper));
+      background-size: auto, auto, 34px 34px, auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(115deg, transparent 0 47%, rgba(80, 56, 25, .2) 48%, transparent 50%),
+        radial-gradient(circle, rgba(62, 43, 19, .18) 1px, transparent 1px);
+      background-size: 160px 160px, 9px 9px;
+      mix-blend-mode: multiply;
+    }
+
+    a {
+      color: var(--brown);
+    }
+
+    .hero {
+      min-height: 86vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #fff3cf;
+      background:
+        linear-gradient(180deg, rgba(30, 23, 16, .18), rgba(30, 23, 16, .88)),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/FMNH_SUE_Trex.jpg/1200px-FMNH_SUE_Trex.jpg") center / cover;
+      border-bottom: 10px solid #4c2c1b;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .08), transparent 22%, transparent 78%, rgba(0, 0, 0, .16)),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .06) 0 1px, transparent 1px 5px);
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-inner {
+      width: min(1160px, calc(100% - 34px));
+      margin: 0 auto;
+      padding: 96px 0 88px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 2px solid rgba(255, 238, 190, .72);
+      transform: rotate(-2deg);
+      color: #ffe9b6;
+      font: 700 13px/1.2 Georgia, serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin: 22px 0 20px;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, .42);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 244, 210, .92);
+      font-size: clamp(17px, 2.1vw, 22px);
+    }
+
+    main {
+      width: min(1160px, calc(100% - 34px));
+      margin: 0 auto 70px;
+    }
+
+    .intro-ledger {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      margin: -44px 0 58px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .note,
+    .pick-list,
+    .museum,
+    .compare,
+    .sources {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    .note {
+      padding: 30px;
+      border-radius: 4px;
+    }
+
+    .note h2,
+    .section-head h2,
+    .sources h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .note p,
+    .section-head p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .pick-list {
+      padding: 22px;
+      border-radius: 4px;
+    }
+
+    .pick-list h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .pick {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-top: 1px dashed var(--line);
+    }
+
+    .pick:first-of-type {
+      border-top: 0;
+    }
+
+    .pick b {
+      color: var(--rust);
+      font: 700 13px/1.35 Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pick span {
+      font-weight: 700;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .9fr 1fr;
+      gap: 32px;
+      align-items: end;
+      margin: 56px 0 20px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .filter-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #f8edcf;
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 15px/1 "Noto Serif SC", SimSun, serif;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+    }
+
+    .filter-btn.active {
+      color: #fff0c8;
+      background: var(--brown);
+      border-color: var(--brown);
+    }
+
+    .museum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .museum {
+      display: grid;
+      grid-template-columns: minmax(220px, .82fr) 1fr;
+      min-height: 390px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .photo {
+      position: relative;
+      min-height: 100%;
+      background:
+        linear-gradient(180deg, rgba(34, 22, 12, .05), rgba(34, 22, 12, .35)),
+        var(--image) center / cover;
+      filter: sepia(.22) contrast(.96);
+    }
+
+    .photo::after {
+      content: attr(data-caption);
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 8px 10px;
+      background: rgba(42, 28, 16, .72);
+      color: #fff0cf;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .museum-body {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--rust);
+      font: 700 12px/1.2 Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .museum h3 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .summary {
+      margin: 0;
+      color: #4d3f2f;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      background: rgba(225, 207, 158, .54);
+      color: #4d3a24;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .review {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .score {
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--rust);
+      font: 700 24px/1 Georgia, serif;
+    }
+
+    .review p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .compare div {
+      min-height: 60px;
+      padding: 15px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare div:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .compare div:nth-last-child(-n + 3) {
+      border-bottom: 0;
+    }
+
+    .compare .head {
+      background: rgba(86, 55, 28, .18);
+      font-weight: 800;
+    }
+
+    .sources {
+      margin-top: 42px;
+      padding: 24px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    .sources h2 {
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .sources ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .sources li {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 980px) {
+      .intro-ledger,
+      .section-head,
+      .museum-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .museum {
+        grid-template-columns: .85fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        min-height: 76vh;
+      }
+
+      .hero-inner {
+        padding: 72px 0 74px;
+      }
+
+      .intro-ledger {
+        margin-top: -28px;
+      }
+
+      .note,
+      .pick-list,
+      .museum-body,
+      .sources {
+        padding: 20px;
+      }
+
+      .museum {
+        grid-template-columns: 1fr;
+      }
+
+      .photo {
+        min-height: 240px;
+      }
+
+      .compare {
+        grid-template-columns: 1fr;
+      }
+
+      .compare div,
+      .compare div:nth-child(3n),
+      .compare div:nth-last-child(-n + 3) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .compare div:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="stamp">Field Notes / Theropod Files</span>
+      <h1>世界古生物博物馆选择指南</h1>
+      <p>这是一份偏“简介”的复古馆藏档案：先看每座博物馆的气质，再看它是否拥有足够有代表性的兽脚类恐龙或明星化石。旅行不只是打卡，也是在一排骨架前慢慢理解时间。</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro-ledger">
+      <div class="note">
+        <h2>选择方向</h2>
+        <p>如果你想看最有压迫感的肉食恐龙，优先选择 Field Museum 的 SUE、AMNH 的 AMNH 5027、皇家泰瑞尔的 Black Beauty 这类 T. rex 标本。如果你更关心地域化石故事，自贡的永川龙与福井的本地恐龙体系会更有“从地层里走出来”的现场感。</p>
+      </div>
+      <div class="pick-list">
+        <h2>档案速选</h2>
+        <div class="pick"><b>Icon</b><span>SUE：最有名的霸王龙之一，适合第一眼就被震住。</span></div>
+        <div class="pick"><b>Research</b><span>AMNH：把恐龙放进演化谱系里看，信息密度高。</span></div>
+        <div class="pick"><b>Field</b><span>皇家泰瑞尔：博物馆与化石产地的关系最强。</span></div>
+        <div class="pick"><b>Asia</b><span>福井、自贡：更适合亚洲路线与亲子路线。</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>博物馆档案</h2>
+        <p>筛选按钮保留，但页面主轴改成简介与馆藏气质。图片优先选该馆的兽脚类恐龙或代表性明星标本。</p>
+      </div>
+
+      <div class="filters" aria-label="筛选博物馆">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="trex">霸王龙档案</button>
+        <button class="filter-btn" data-filter="research">研究气质</button>
+        <button class="filter-btn" data-filter="family">亲子友好</button>
+        <button class="filter-btn" data-filter="asia">亚洲路线</button>
+      </div>
+
+      <div class="museum-grid">
+        <article class="museum" data-tags="trex family" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/FMNH_SUE_Trex.jpg/900px-FMNH_SUE_Trex.jpg')">
+          <div class="photo" data-caption="SUE, Field Museum"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>Chicago, USA</span><span>No. 01</span></div>
+            <h3>Field Museum<br>菲尔德自然史博物馆</h3>
+            <div class="tags"><span class="tag">SUE T. rex</span><span class="tag">明星标本</span><span class="tag">城市顺路</span></div>
+            <p class="summary">菲尔德馆的核心吸引力是 SUE，编号 FMNH PR 2081，是公众知名度极高的霸王龙标本。它的展陈不只展示体量，还会讲解骨骼损伤、年龄、头骨和复原姿态，让一具化石像一份完整的生命档案。</p>
+            <div class="review"><span class="score">9.4</span><strong>评价</strong><p>如果你只想选一个“具有仪式感”的兽脚类标本，SUE 很难绕开。适合第一次看大型肉食恐龙，也适合拍照和亲子参观。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="trex research" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/AMNH_5027_Trex.jpg/900px-AMNH_5027_Trex.jpg')">
+          <div class="photo" data-caption="AMNH 5027, New York"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>New York, USA</span><span>No. 02</span></div>
+            <h3>American Museum of Natural History<br>美国自然历史博物馆</h3>
+            <div class="tags"><span class="tag">AMNH 5027</span><span class="tag">蜥臀类恐龙厅</span><span class="tag">演化叙事</span></div>
+            <p class="summary">AMNH 的第四层化石大厅把恐龙、早期哺乳动物和脊椎动物演化放在同一套路径里。AMNH 5027 是经典 T. rex 标本之一，也曾深刻影响大众对霸王龙姿态的想象。</p>
+            <div class="review"><span class="score">9.2</span><strong>评价</strong><p>它不是单点爆炸型展馆，而是适合慢慢读的“演化图谱”。如果你喜欢从分类、骨骼细节和科学史理解恐龙，这里非常稳。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="trex research family" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Royal_Tyrrell_T._rex_%28Black_Beauty%29.jpg/900px-Royal_Tyrrell_T._rex_%28Black_Beauty%29.jpg')">
+          <div class="photo" data-caption="Black Beauty, Royal Tyrrell"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>Drumheller, Canada</span><span>No. 03</span></div>
+            <h3>Royal Tyrrell Museum of Palaeontology<br>皇家泰瑞尔古生物博物馆</h3>
+            <div class="tags"><span class="tag">Black Beauty</span><span class="tag">恐龙大厅</span><span class="tag">化石产地</span></div>
+            <p class="summary">皇家泰瑞尔位于阿尔伯塔恐龙化石富集区，馆藏与周边地层关系紧密。Black Beauty 是著名的霸王龙标本，深色骨骼给它强烈的辨识度；馆内还通过准备室、地质展线与恐龙大厅呈现研究过程。</p>
+            <div class="review"><span class="score">9.6</span><strong>评价</strong><p>这是最适合“专程去看古生物”的选择之一。交通没有大城市方便，但抵达后的沉浸感非常强。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="family research" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Dynamosaurus_holotype.jpg/900px-Dynamosaurus_holotype.jpg')">
+          <div class="photo" data-caption="Dynamosaurus holotype, NHMUK R7994"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>London, UK</span><span>No. 04</span></div>
+            <h3>Natural History Museum, London<br>伦敦自然史博物馆</h3>
+            <div class="tags"><span class="tag">入门友好</span><span class="tag">恐龙展厅</span><span class="tag">免费常设展</span></div>
+            <p class="summary">伦敦馆的恐龙展厅适合第一次系统认识恐龙：从 T. rex、三角龙头骨到甲龙类标本，叙事清楚，建筑氛围也很强。它同时收藏 NHMUK R7994，这件材料最初曾被命名为 Dynamosaurus，是霸王龙研究史里很有复古感的一页。</p>
+            <div class="review"><span class="score">8.9</span><strong>评价</strong><p>专业密度不是最高，但交通、展线、建筑和城市旅行配套都很优秀。适合把古生物作为伦敦行程的核心半天。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="research" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Archaeopteryx_lithographica_%28Berlin_specimen%29.jpg/900px-Archaeopteryx_lithographica_%28Berlin_specimen%29.jpg')">
+          <div class="photo" data-caption="Berlin Archaeopteryx"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>Berlin, Germany</span><span>No. 05</span></div>
+            <h3>Museum für Naturkunde Berlin<br>柏林自然博物馆</h3>
+            <div class="tags"><span class="tag">始祖鸟</span><span class="tag">科学史</span><span class="tag">Tendaguru</span></div>
+            <p class="summary">柏林馆常被记住的是巨大的 Giraffatitan，但它的柏林始祖鸟标本同样关键。始祖鸟属于鸟翼类恐龙，是理解鸟类起源与兽脚类演化关系的经典化石。</p>
+            <div class="review"><span class="score">9.1</span><strong>评价</strong><p>这不是热闹型恐龙乐园，而是科学史意味很重的馆。适合喜欢关键化石、分类学和“为什么这块石板重要”的观众。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="asia family" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Tyrannosaurus_at_the_Fukui_Prefectural_Dinosaur_Museum.jpg/900px-Tyrannosaurus_at_the_Fukui_Prefectural_Dinosaur_Museum.jpg')">
+          <div class="photo" data-caption="T. rex, Fukui Dinosaur Museum"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>Fukui, Japan</span><span>No. 06</span></div>
+            <h3>Fukui Prefectural Dinosaur Museum<br>福井县立恐龙博物馆</h3>
+            <div class="tags"><span class="tag">亚洲名馆</span><span class="tag">恐龙谷</span><span class="tag">亲子互动</span></div>
+            <p class="summary">福井馆位于胜山恐龙化石产地附近，展厅从“恐龙世界”延伸到地球科学和生命历史。本地发现的福井盗龙、福井猎龙等让它不是单纯摆骨架，而是一条完整的地方古生物路线。</p>
+            <div class="review"><span class="score">9.0</span><strong>评价</strong><p>亚洲范围内完成度很高，亲子友好，展陈节奏也顺。它适合把博物馆、地质公园和地方旅行合在一起安排。</p></div>
+          </div>
+        </article>
+
+        <article class="museum" data-tags="asia research family" style="--image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Yangchuanosaurus_shangyouensis.JPG/900px-Yangchuanosaurus_shangyouensis.JPG')">
+          <div class="photo" data-caption="Yangchuanosaurus, Jurassic China"></div>
+          <div class="museum-body">
+            <div class="eyebrow"><span>Zigong, China</span><span>No. 07</span></div>
+            <h3>Zigong Dinosaur Museum<br>自贡恐龙博物馆</h3>
+            <div class="tags"><span class="tag">永川龙</span><span class="tag">遗址型博物馆</span><span class="tag">侏罗纪</span></div>
+            <p class="summary">自贡馆建在大山铺恐龙化石群附近，核心魅力是中国本土侏罗纪恐龙。永川龙是这里最适合做“兽脚类代表图”的标本之一，也让页面从北美霸王龙扩展到中国肉食恐龙谱系。</p>
+            <div class="review"><span class="score">8.8</span><strong>评价</strong><p>它的优势不是国际大都会式包装，而是遗址感和地域化石故事。想做中国古生物路线，自贡很值得放进去。</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>如何取舍</h2>
+        <p>如果只能挑一两座馆，用下面的判断会更快。</p>
+      </div>
+      <div class="compare">
+        <div class="head">旅行目的</div>
+        <div class="head">首选</div>
+        <div class="head">原因</div>
+        <div>看最有名的兽脚类明星标本</div>
+        <div>Field Museum</div>
+        <div>SUE 的知名度、完整度和展厅叙事都很强。</div>
+        <div>研究气质与演化脉络</div>
+        <div>AMNH / 柏林自然博物馆</div>
+        <div>一个适合看系统演化，一个适合看关键化石。</div>
+        <div>专程做恐龙主题旅行</div>
+        <div>皇家泰瑞尔</div>
+        <div>馆藏、产地和荒地地貌形成完整体验。</div>
+        <div>亚洲亲子或短途路线</div>
+        <div>福井 / 自贡</div>
+        <div>福井更现代互动，自贡更有遗址和中国恐龙特色。</div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>信息与图片来源</h2>
+      <p>简介综合官方页面与公开资料；评价为本页基于展品代表性、展陈友好度、旅行可达性做出的编辑判断。页面图片来自 Wikimedia Commons 的公开媒体缩略图。</p>
+      <ul>
+        <li><a href="https://www.fieldmuseum.org/exhibitions/sue-t-rex">Field Museum：SUE the T. rex</a></li>
+        <li><a href="https://www.amnh.org/exhibitions/permanent/saurischian-dinosaurs">American Museum of Natural History：Saurischian Dinosaurs</a></li>
+        <li><a href="https://tyrrellmuseum.com/whats_on/exhibits/dinosaur_hall">Royal Tyrrell Museum：Dinosaur Hall</a></li>
+        <li><a href="https://www.nhm.ac.uk/visit/galleries-and-museum-map/dinosaurs.html">Natural History Museum London：Dinosaurs Gallery</a></li>
+        <li><a href="https://www.museumfuernaturkunde.berlin/en/museum/exhibitions">Museum für Naturkunde Berlin：Exhibitions</a></li>
+        <li><a href="https://www.dinosaur.pref.fukui.jp/en/">Fukui Prefectural Dinosaur Museum：Official Site</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Zigong_Dinosaur_Museum">Zigong Dinosaur Museum：公开资料</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const museums = document.querySelectorAll(".museum");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        museums.forEach((museum) => {
+          const show = filter === "all" || museum.dataset.tags.includes(filter);
+          museum.style.display = show ? "grid" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
